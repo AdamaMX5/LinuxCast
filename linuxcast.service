@@ -1,0 +1,19 @@
+[Unit]
+Description=Chromecast Simulator Service
+After=network.target display-manager.service
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/pi/.Xauthority
+ExecStart=/usr/local/bin/chromecast-simulator.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/chromecast-simulator.log
+StandardError=append:/var/log/chromecast-simulator.log
+
+[Install]
+WantedBy=multi-user.target
